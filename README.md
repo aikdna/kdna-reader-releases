@@ -1,0 +1,38 @@
+# KDNA Reader — Official Binary Releases
+
+Official public distribution repository for signed and Apple-notarized **KDNA Reader** macOS desktop app binaries (Apple Silicon / `arm64`).
+
+官方 **KDNA Reader** 桌面阅读器（macOS Apple Silicon，Developer ID 签名并已通过 Apple 公证）二进制发布仓库。
+
+## About KDNA Reader
+
+- **Permanently Free & Offline-First**: Open the built-in bilingual *KDNA Whitepaper* (`v1.0.2`, `en` & `zh-CN`) and any local public or password-protected Container `0.6.0` `.kdna` file completely offline without signing in.
+- **Optional Free `KDNA ID`**: Enables multi-tab side-by-side comparison.
+- **Platform**: macOS Apple Silicon (`aarch64-apple-darwin`). For Windows, Linux, Intel Mac, or AI Agent workflows, use the open-source CLI (`@aikdna/kdna-cli`) or browse static pages on [`aikdna.com/en/explore`](https://aikdna.com/en/explore).
+- **Source & Open Protocol**: The KDNA open file format specification, schemas, conformance suites, Core/Read SDKs, official CLI, and public `.kdna` works are open source at [`aikdna/kdna`](https://github.com/aikdna/kdna), [`aikdna/kdna-cli`](https://github.com/aikdna/kdna-cli), [`aikdna/kdna-skills`](https://github.com/aikdna/kdna-skills), and [`aikdna/kdna-assets`](https://github.com/aikdna/kdna-assets). The KDNA Reader desktop application source repository remains private; this repository hosts public signed release binaries and SHA-256 checksums only.
+
+## Latest Release
+
+| Version | Build | Architecture | File | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `0.3.4` | `30` | macOS Apple Silicon (`arm64`) | `KDNA-Reader-0.3.4-build30-arm64.zip` | `6,503,746` | `31a620019f65b7003cc7bdb712a8bfad709675ac49771e3cca8040ae696daf95` |
+
+- Download page: [aikdna.com/en/downloads](https://aikdna.com/en/downloads) · [aikdna.com/zh/downloads](https://aikdna.com/zh/downloads)
+- GitHub Releases: [github.com/aikdna/kdna-reader-releases/releases](https://github.com/aikdna/kdna-reader-releases/releases)
+
+## Verify Checksum & Code Signature (macOS)
+
+```sh
+# 1. Verify SHA-256 checksum
+shasum -a 256 -c KDNA-Reader-0.3.4-build30-arm64.zip.sha256
+
+# 2. Unzip and verify Apple Developer ID signature & Gatekeeper notarization
+ditto -xk KDNA-Reader-0.3.4-build30-arm64.zip ./KDNA-Reader-App
+codesign --verify --deep --strict --verbose=2 "./KDNA-Reader-App/KDNA Reader.app"
+spctl --assess --type execute --verbose "./KDNA-Reader-App/KDNA Reader.app"
+```
+
+## Security & Support
+
+- Security reporting: [`aikdna/kdna` SECURITY.md](https://github.com/aikdna/kdna/blob/main/SECURITY.md)
+- Public documentation: [`aikdna/kdna`](https://github.com/aikdna/kdna)
