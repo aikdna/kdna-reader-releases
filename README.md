@@ -7,7 +7,7 @@ Official public distribution repository for signed and Apple-notarized **KDNA Re
 ## About KDNA Reader
 
 - **Permanently Free & Offline-First**: Open the built-in bilingual *KDNA Whitepaper* (`v1.0.2`, `en` & `zh-CN`) and any local public or password-protected Container `0.6.0` `.kdna` file completely offline without signing in.
-- **Optional Free `KDNA ID`**: Enables multi-tab side-by-side comparison.
+- **Optional Free `AIKDNA ID`**: Enables multi-tab side-by-side comparison.
 - **Platform**: macOS Apple Silicon (`aarch64-apple-darwin`). For Windows, Linux, Intel Mac, or AI Agent workflows, use the open-source CLI (`@aikdna/kdna-cli`) or browse static pages on [`aikdna.com/en/explore`](https://aikdna.com/en/explore).
 - **Source & Open Protocol**: The KDNA open file format specification, schemas, conformance suites, Core/Read SDKs, official CLI, and public `.kdna` works are open source at [`aikdna/kdna`](https://github.com/aikdna/kdna), [`aikdna/kdna-cli`](https://github.com/aikdna/kdna-cli), [`aikdna/kdna-skills`](https://github.com/aikdna/kdna-skills), and [`aikdna/kdna-assets`](https://github.com/aikdna/kdna-assets). The KDNA Reader desktop application source repository remains private; this repository hosts public signed release binaries and SHA-256 checksums only.
 
@@ -15,7 +15,7 @@ Official public distribution repository for signed and Apple-notarized **KDNA Re
 
 | Version | Build | Architecture | File | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `0.3.4` | `30` | macOS Apple Silicon (`arm64`) | `KDNA-Reader-0.3.4-build30-arm64.zip` | `6,503,746` | `31a620019f65b7003cc7bdb712a8bfad709675ac49771e3cca8040ae696daf95` |
+| `0.3.7` | `33` | macOS Apple Silicon (`arm64`) | `KDNA-Reader-0.3.7-build33-arm64.zip` | `6,364,739` | `14e028f1d7e16e3bcdb66177207255f9d43c3ff98b9f4f77be16e497c358e2be` |
 
 - Download page: [aikdna.com/en/downloads](https://aikdna.com/en/downloads) · [aikdna.com/zh/downloads](https://aikdna.com/zh/downloads)
 - GitHub Releases: [github.com/aikdna/kdna-reader-releases/releases](https://github.com/aikdna/kdna-reader-releases/releases)
@@ -24,10 +24,10 @@ Official public distribution repository for signed and Apple-notarized **KDNA Re
 
 ```sh
 # 1. Verify SHA-256 checksum
-shasum -a 256 -c KDNA-Reader-0.3.4-build30-arm64.zip.sha256
+shasum -a 256 -c KDNA-Reader-0.3.7-build33-arm64.zip.sha256
 
 # 2. Unzip and verify Apple Developer ID signature & Gatekeeper notarization
-ditto -xk KDNA-Reader-0.3.4-build30-arm64.zip ./KDNA-Reader-App
+ditto -xk KDNA-Reader-0.3.7-build33-arm64.zip ./KDNA-Reader-App
 codesign --verify --deep --strict --verbose=2 "./KDNA-Reader-App/KDNA Reader.app"
 spctl --assess --type execute --verbose "./KDNA-Reader-App/KDNA Reader.app"
 ```
